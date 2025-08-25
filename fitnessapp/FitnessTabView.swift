@@ -8,8 +8,38 @@
 import SwiftUI
 
 struct FitnessTabView: View {
+    
+    @State var selectedTab = 0
+    
+    init() {
+    let appreance = UITabBarAppearance()
+        appreance
+            .configureWithOpaqueBackground()
+        appreance.stackedLayoutAppearance.selected.iconColor = .green
+        appreance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: UIColor.green]
+        UITabBar
+            .appearance().scrollEdgeAppearance = appreance
+    }
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        TabView(
+            selection: $selectedTab
+        ) {
+            Tab(
+                "Home",
+                systemImage: "house",
+                value: 0
+            ){
+                HomeView()
+            }
+            Tab(
+                "History",
+                systemImage: "chart.xyaxis.line",
+                value: 1
+            ){
+                HistoryView()
+            }
+        }
     }
 }
 
